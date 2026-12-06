@@ -38,3 +38,10 @@ docker run --rm --name osrr_rgbdtam -v /host/cache:/data osrr/alejocb__rgbdtam:d
 ```
 
 `docker/run_demo.sh` downloads/extracts TUM `rgbd_dataset_freiburg3_long_office_household` into `/data` if missing, switches the image's copy of `data.yml` to folder mode, starts `roscore -p $ROS_MASTER_PORT` (11376) and Xvfb, runs `rosrun rgbdtam rgbdtam`, copies results to `/data/results_rgbdtam/`, and `docker/ate.py` computes keyframe ATE (SE3-aligned) vs `groundtruth.txt`, printing `[demo] RESULT: PASS|FAIL` (threshold `ATE_MAX`, default 0.10 m). Env: `SEQ`, `MAX_FRAMES`, `TIMEOUT`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/alejocb__rgbdtam:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/alejocb__rgbdtam:demo osrr/alejocb__rgbdtam:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
