@@ -4,23 +4,23 @@ year: 2017
 repo: alejocb__rgbdtam
 url: https://github.com/alejocb/rgbdtam
 commit: 28227ba
-paper: RGBDTAM: A cost-effective and accurate RGB-D tracking and mapping system
+paper: "RGBDTAM: A cost-effective and accurate RGB-D tracking and mapping system"
 languages: C++, C
 ros: ROS 1 Indigo
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/ate.py
 base_image: ros:indigo-perception
-gpu_required: no
+gpu_required: "no"
 data: downloaded TUM RGB-D fr3/long_office_household (tgz, 1.48 GB) + ORB-SLAM2 ORBvoc.txt (42 MB, at build)
 demo: full TUM fr3/long_office_household sequence (2585 frames) through rgbdtam in folder mode under Xvfb; keyframe ATE vs ground truth + dense PLY
 run_command: docker build --progress=plain -t osrr/alejocb__rgbdtam:demo . && docker run --rm --name osrr_rgbdtam -v <cache_dir>:/data osrr/alejocb__rgbdtam:demo
 result: success
-result_detail: fr3/long_office_household: 139 keyframes, 7+ loop closures, ATE RMSE 2.94 cm (no posegraph) / 5.15 cm (posegraph, SE3-aligned), 5.5M-point PLY, 186 s on CPU; [demo] RESULT: PASS
+result_detail: "fr3/long_office_household: 139 keyframes, 7+ loop closures, ATE RMSE 2.94 cm (no posegraph) / 5.15 cm (posegraph, SE3-aligned), 5.5M-point PLY, 186 s on CPU; [demo] RESULT: PASS"
 fixes: PCL 1.7.2 built from source (trusty has 1.7.1, lacks PCLVisualizer::updateCoordinateSystemPose); ORB vocabulary fetched from ORB_SLAM2 GitHub; data.yml switched to folder mode (use_ros 0) in image copy; Xvfb for the mandatory PCL viewer; set +u before sourcing ROS setup
 image_size: 2.28 GB
 build_minutes: 6
 work_minutes: 30
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
