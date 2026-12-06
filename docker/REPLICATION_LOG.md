@@ -70,7 +70,8 @@ Results (PLYs, trajectories, log) are copied to `/data/results_rgbdtam/` (here `
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2017/repos/alejocb__rgbdtam
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/alejocb__rgbdtam.git
+cd alejocb__rgbdtam
 docker build --progress=plain -t osrr/alejocb__rgbdtam:demo .
 docker run --rm --name osrr_rgbdtam -v /data/ecervera/replication_scratch/alejocb__rgbdtam/dl:/data osrr/alejocb__rgbdtam:demo
 # the script downloads the 1.48 GB TUM tgz into /data if it is missing; env: SEQ, MAX_FRAMES, ATE_MAX, ROS_MASTER_PORT, TIMEOUT
